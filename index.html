@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d96b93">
+  <meta name="description" content="Website luyện Speaking VSTEP cho Ngọc, có 23 đề, ghi âm, bấm giờ, AI sửa chi tiết và bộ chấm offline dự phòng phát hiện nhập linh tinh, lạc đề và lỗi ngôn ngữ.">
+  <title>Ngọc VSTEP Speaking Lab</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header class="topbar">
+    <button class="brand" data-view="home" aria-label="Về trang chủ">
+      <span class="brand-mark">N</span>
+      <span><strong>Ngọc Speaking Lab</strong><small>VSTEP B1–B2</small></span>
+    </button>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-view="home">Trang chủ</button>
+      <button class="nav-btn" data-view="tests">Bộ đề</button>
+      <button class="nav-btn" data-view="topics">Theo chủ đề</button>
+      <button class="nav-btn" data-view="history">Lịch sử</button>
+    </nav>
+    <button id="themeToggle" class="icon-btn" title="Đổi giao diện" aria-label="Đổi giao diện">◐</button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <template id="homeTemplate">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <span class="eyebrow">LUYỆN NÓI CÓ LỘ TRÌNH</span>
+        <h1>Thi thử Speaking VSTEP<br><span>đúng nhịp – sửa thật kỹ</span></h1>
+        <p>23 đề, đủ 3 phần, bấm giờ 12 phút, ghi âm, AI sửa sâu từng câu và bộ chấm offline dự phòng khi mất kết nối.</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="quickStart">Bắt đầu đề ngẫu nhiên</button>
+          <button class="btn secondary" data-view="tests">Chọn một bộ đề</button>
+        </div>
+        <div class="trust-row">
+          <span>✓ Part 1: 3 phút</span><span>✓ Part 2: 4 phút</span><span>✓ Part 3: 5 phút</span><span>✓ AI + offline dự phòng</span>
+        </div>
+      </div>
+      <div class="hero-panel card">
+        <div class="mini-exam-head"><span>ĐỀ MẪU VSTEP</span><span class="live-dot">12:00</span></div>
+        <div class="mini-part active"><b>01</b><div><strong>Social Interaction</strong><small>2 chủ đề · 6 câu hỏi</small></div><span>3’</span></div>
+        <div class="mini-part"><b>02</b><div><strong>Solution Discussion</strong><small>Chọn 1 trong 3 phương án</small></div><span>4’</span></div>
+        <div class="mini-part"><b>03</b><div><strong>Topic Development</strong><small>Mind map · câu hỏi mở rộng</small></div><span>5’</span></div>
+        <div class="wave-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mini-feedback"><span class="score-chip">8.0</span><div><b>Góp ý sau khi nộp</b><small>AI kiểm tra đúng ý · sửa từng lỗi · bản nói lại B1–B2</small></div></div>
+      </div>
+    </section>
+
+    <section class="shell section-block">
+      <div class="section-title"><div><span class="eyebrow">CÁCH LUYỆN</span><h2>Một quy trình rõ ràng</h2></div></div>
+      <div class="feature-grid">
+        <article class="feature card"><span class="feature-icon">01</span><h3>Chọn đề hoặc chủ đề</h3><p>Luyện từng nhóm câu hỏi hoặc làm trọn bài thi 12 phút.</p></article>
+        <article class="feature card"><span class="feature-icon">02</span><h3>Nói và thu âm</h3><p>Đồng hồ tự chạy, có nghe lại và bản chép lời trực tiếp trên Chrome/Edge.</p></article>
+        <article class="feature card"><span class="feature-icon">03</span><h3>Đọc góp ý cặn kẽ</h3><p>AI đối chiếu đúng đề, sửa từng lỗi, giải thích tiếng Việt, tạo bản nói tự nhiên B1–B2; bộ chấm offline vẫn kiểm tra nhập linh tinh và lạc đề.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section-block two-col">
+      <div>
+        <span class="eyebrow">CHẾ ĐỘ</span><h2>Học có gợi ý, thi không phụ thuộc</h2>
+        <p class="muted">Chế độ Luyện tập có nút mở bản dịch và gợi ý khi cần, cùng bài mẫu sau khi nộp. Chế độ Thi thật chỉ hiện đề, đồng hồ và nút micro.</p>
+      </div>
+      <div class="mode-cards">
+        <button class="mode-card selected" data-mode-pick="practice"><span>📘</span><div><b>Luyện tập</b><small>Bản dịch và gợi ý mở khi cần</small></div></button>
+        <button class="mode-card" data-mode-pick="exam"><span>🎙️</span><div><b>Thi thật</b><small>3’ + 4’ + 5’, không hiện đáp án</small></div></button>
+      </div>
+    </section>
+  </template>
+
+  <script src="data.js?v=8"></script>
+  <script src="dictionary.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

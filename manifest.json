@@ -1,0 +1,9 @@
+{
+  "name":"Ngọc VSTEP Speaking Lab — AI + Offline",
+  "short_name":"Ngọc Speaking",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#fff6f9",
+  "theme_color":"#d96b93",
+  "description":"Luyện Speaking VSTEP với 23 đề, ghi âm, bấm giờ, AI sửa chi tiết và bộ chấm offline dự phòng."
+}

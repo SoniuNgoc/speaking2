@@ -1,0 +1,9 @@
+{
+  "name": "ngoc-vstep-speaking-gemini-vercel",
+  "version": "9.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  }
+}
